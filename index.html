@@ -1,0 +1,2366 @@
+<!-- Built by Dev Blue Tech | dev-blue-tech.com -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحر الخير | أشهى المأكولات البحرية الطازجة</title>
+    <meta name="description" content="بحر الخير - أفضل مطعم أسماك ومأكولات بحرية طازجة في القاهرة. اطلب الآن واستمتع بأشهى الأطباق البحرية.">
+    <meta name="keywords" content="مطعم أسماك, مأكولات بحرية, جمبري, كاليماري, سمك مشوي, القاهرة, توصيل">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+           DESIGN SYSTEM & CSS VARIABLES
+           ═══════════════════════════════════════════ */
+        :root {
+            --primary: #1a9fdb;
+            --primary-light: #4db8e8;
+            --primary-dark: #1580b5;
+            --secondary: #0a3d62;
+            --secondary-light: #0e5a8f;
+            --accent: #f0a500;
+            --accent-light: #ffc233;
+            --accent-dark: #d49200;
+            --bg: #f8fbff;
+            --bg-card: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #6b7b8d;
+            --text-white: #ffffff;
+            --border: #e8eef5;
+            --shadow-sm: 0 2px 8px rgba(10, 61, 98, 0.08);
+            --shadow-md: 0 4px 20px rgba(10, 61, 98, 0.12);
+            --shadow-lg: 0 8px 40px rgba(10, 61, 98, 0.16);
+            --shadow-xl: 0 20px 60px rgba(10, 61, 98, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+           ═══════════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-ar);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: var(--font-ar);
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+           ═══════════════════════════════════════════ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0) translateZ(0) scaleY(1); }
+            50% { transform: translateX(-25%) translateZ(0) scaleY(0.55); }
+            100% { transform: translateX(-50%) translateZ(0) scaleY(1); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0); opacity: 0.6; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        @keyframes cartBounce {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            60% { transform: scale(0.9); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(0); }
+            to { transform: translateY(100%); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════
+           NAVIGATION
+           ═══════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 61, 98, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(26, 159, 219, 0.3);
+        }
+
+        .nav-logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 16px;
+            left: 16px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--text-white);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* ═══════════════════════════════════════════
+           HERO SECTION
+           ═══════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(160deg, #0a3d62 0%, #0e5a8f 30%, #1a9fdb 70%, #4db8e8 100%);
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/hero.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            filter: blur(2px);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                rgba(10, 61, 98, 0.7) 0%,
+                rgba(10, 61, 98, 0.4) 40%,
+                rgba(26, 159, 219, 0.3) 70%,
+                rgba(10, 61, 98, 0.8) 100%);
+        }
+
+        /* Animated bubbles */
+        .hero-bubbles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bubble:nth-child(1) { width: 80px; height: 80px; top: 20%; right: 10%; animation-delay: 0s; animation-duration: 7s; }
+        .bubble:nth-child(2) { width: 50px; height: 50px; top: 60%; right: 80%; animation-delay: 1s; animation-duration: 5s; }
+        .bubble:nth-child(3) { width: 120px; height: 120px; top: 40%; right: 40%; animation-delay: 2s; animation-duration: 8s; }
+        .bubble:nth-child(4) { width: 30px; height: 30px; top: 75%; right: 25%; animation-delay: 0.5s; animation-duration: 6s; }
+        .bubble:nth-child(5) { width: 60px; height: 60px; top: 10%; right: 60%; animation-delay: 1.5s; animation-duration: 9s; }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(240, 165, 0, 0.2);
+            border: 1px solid rgba(240, 165, 0, 0.4);
+            color: var(--accent-light);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: var(--text-white);
+            line-height: 1.2;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: var(--radius-xl);
+            font-size: 1.05rem;
+            font-weight: 700;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--text);
+            box-shadow: 0 4px 20px rgba(240, 165, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(240, 165, 0, 0.5);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Wave animation at bottom of hero */
+        .hero-wave {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 3;
+        }
+
+        .hero-wave svg {
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 80px;
+        }
+
+        .hero-wave .shape-fill {
+            fill: var(--bg);
+        }
+
+        /* ═══════════════════════════════════════════
+           ABOUT SECTION
+           ═══════════════════════════════════════════ */
+        .about {
+            padding: 80px 0;
+            background: var(--bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(26, 159, 219, 0.1), rgba(26, 159, 219, 0.05));
+            color: var(--primary);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid rgba(26, 159, 219, 0.2);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-text {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 2;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+        }
+
+        .feature-icon.delivery {
+            background: linear-gradient(135deg, rgba(26, 159, 219, 0.15), rgba(26, 159, 219, 0.05));
+            color: var(--primary);
+        }
+
+        .feature-icon.quality {
+            background: linear-gradient(135deg, rgba(240, 165, 0, 0.15), rgba(240, 165, 0, 0.05));
+            color: var(--accent);
+        }
+
+        .feature-icon.speed {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(46, 204, 113, 0.05));
+            color: #2ecc71;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════════
+           MENU SECTION
+           ═══════════════════════════════════════════ */
+        .menu {
+            padding: 80px 0;
+            background: linear-gradient(180deg, var(--bg) 0%, #eef5fb 100%);
+        }
+
+        .menu-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            padding: 8px;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .menu-tab {
+            padding: 10px 22px;
+            border-radius: var(--radius-lg);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-light);
+            background: transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .menu-tab:hover {
+            background: rgba(26, 159, 219, 0.08);
+            color: var(--primary);
+        }
+
+        .menu-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--text-white);
+            box-shadow: 0 4px 15px rgba(26, 159, 219, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .menu-category {
+            display: none;
+        }
+
+        .menu-category.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-card-img {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.08);
+        }
+
+        .menu-card-price {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--text);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            font-family: var(--font-en);
+            box-shadow: 0 3px 12px rgba(240, 165, 0, 0.4);
+        }
+
+        .menu-card-body {
+            padding: 20px;
+        }
+
+        .menu-card-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .menu-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--text-white);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-add-cart:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            box-shadow: 0 4px 15px rgba(26, 159, 219, 0.3);
+        }
+
+        .btn-add-cart:active {
+            transform: scale(0.97);
+        }
+
+        .btn-add-cart .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        .btn-added {
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+        }
+
+        /* ═══════════════════════════════════════════
+           SPECIAL DEALS / TRAYS SECTION
+           ═══════════════════════════════════════════ */
+        .deals {
+            padding: 80px 0;
+            background: linear-gradient(160deg, var(--secondary) 0%, #0e5a8f 50%, var(--primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deals::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(240, 165, 0, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .deals .section-header {
+            color: var(--text-white);
+        }
+
+        .deals .section-badge {
+            background: rgba(240, 165, 0, 0.2);
+            color: var(--accent-light);
+            border-color: rgba(240, 165, 0, 0.3);
+        }
+
+        .deals .section-title {
+            color: var(--text-white);
+        }
+
+        .deals .section-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .deal-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(240, 165, 0, 0.3);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .deal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--accent));
+        }
+
+        .deal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(240, 165, 0, 0.5);
+        }
+
+        .deal-card-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .deal-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .deal-card:hover .deal-card-img img {
+            transform: scale(1.08);
+        }
+
+        .deal-card-body {
+            padding: 24px;
+        }
+
+        .deal-card-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 10px;
+        }
+
+        .deal-card-desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .deal-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .deal-price {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent-light);
+            font-family: var(--font-en);
+        }
+
+        .deal-price small {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-deal {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--text);
+            border-radius: var(--radius-xl);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .btn-deal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(240, 165, 0, 0.4);
+        }
+
+        /* ═══════════════════════════════════════════
+           CART
+           ═══════════════════════════════════════════ */
+        .cart-fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--text);
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 25px rgba(240, 165, 0, 0.4);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .cart-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(240, 165, 0, 0.5);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 26px;
+            height: 26px;
+            background: var(--secondary);
+            color: var(--text-white);
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-en);
+            border: 2px solid var(--accent);
+            animation: cartBounce 0.4s ease;
+        }
+
+        .cart-badge.empty {
+            display: none;
+        }
+
+        /* Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 61, 98, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            z-index: 1101;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            max-height: 80vh;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open {
+            transform: translateY(0);
+        }
+
+        .cart-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-drawer-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(10, 61, 98, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .cart-close:hover {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .cart-empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-dark);
+            font-weight: 600;
+            font-family: var(--font-en);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-qty-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .cart-qty-btn.minus {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+
+        .cart-qty-btn.minus:hover {
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .cart-qty-btn.plus {
+            background: rgba(26, 159, 219, 0.1);
+            color: var(--primary);
+        }
+
+        .cart-qty-btn.plus:hover {
+            background: rgba(26, 159, 219, 0.2);
+        }
+
+        .cart-qty {
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: var(--font-en);
+            color: var(--secondary);
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .cart-drawer-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            background: rgba(248, 251, 255, 0.9);
+        }
+
+        .cart-total {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .cart-total-amount {
+            font-size: 1.5rem;
+            color: var(--accent-dark);
+            font-family: var(--font-en);
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-whatsapp {
+            flex: 1;
+            padding: 14px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: var(--text-white);
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-clear-cart {
+            padding: 14px 20px;
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .btn-clear-cart:hover {
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        /* ═══════════════════════════════════════════
+           CONTACT SECTION
+           ═══════════════════════════════════════════ */
+        .contact {
+            padding: 80px 0;
+            background: var(--bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 26px;
+        }
+
+        .contact-icon.phone {
+            background: linear-gradient(135deg, rgba(26, 159, 219, 0.15), rgba(26, 159, 219, 0.05));
+            color: var(--primary);
+        }
+
+        .contact-icon.whatsapp {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.15), rgba(37, 211, 102, 0.05));
+            color: #25D366;
+        }
+
+        .contact-icon.facebook {
+            background: linear-gradient(135deg, rgba(24, 119, 242, 0.15), rgba(24, 119, 242, 0.05));
+            color: #1877F2;
+        }
+
+        .contact-icon.location {
+            background: linear-gradient(135deg, rgba(240, 165, 0, 0.15), rgba(240, 165, 0, 0.05));
+            color: var(--accent);
+        }
+
+        .contact-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .contact-card p, .contact-card a {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary);
+        }
+
+        .map-container {
+            margin-top: 40px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+        }
+
+        /* ═══════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════ */
+        .footer {
+            background: var(--secondary);
+            padding: 60px 0 30px;
+            color: var(--text-white);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--accent-light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--text-white);
+            padding-right: 8px;
+        }
+
+        .footer-social h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--accent-light);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-icon.fb { background: rgba(24, 119, 242, 0.2); color: #1877F2; }
+        .social-icon.fb:hover { background: #1877F2; color: white; }
+        .social-icon.ig { background: rgba(225, 48, 108, 0.2); color: #E1306C; }
+        .social-icon.ig:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+        .social-icon.wa { background: rgba(37, 211, 102, 0.2); color: #25D366; }
+        .social-icon.wa:hover { background: #25D366; color: white; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--accent-light);
+        }
+
+        /* ═══════════════════════════════════════════
+           TOAST NOTIFICATION
+           ═══════════════════════════════════════════ */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--secondary);
+            color: var(--text-white);
+            padding: 14px 28px;
+            border-radius: var(--radius-xl);
+            font-weight: 600;
+            font-size: 0.95rem;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════
+           SCROLL TO TOP
+           ═══════════════════════════════════════════ */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 998;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: var(--text-white);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* ═══════════════════════════════════════════
+           MOBILE RESPONSIVE
+           ═══════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--secondary);
+                flex-direction: column;
+                padding: 80px 30px 30px;
+                gap: 5px;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+                z-index: 1000;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                padding: 12px 16px;
+                border-radius: var(--radius-md);
+            }
+
+            .nav-links a:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .menu-tabs {
+                gap: 6px;
+                padding: 6px;
+                border-radius: var(--radius-md);
+            }
+
+            .menu-tab {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
+
+            .menu-category.active {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .menu-card-img {
+                height: 140px;
+            }
+
+            .menu-card-body {
+                padding: 12px;
+            }
+
+            .menu-card-name {
+                font-size: 0.95rem;
+            }
+
+            .menu-card-desc {
+                display: none;
+            }
+
+            .btn-add-cart {
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+
+            .deals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-fab {
+                bottom: 20px;
+                left: 20px;
+                width: 56px;
+                height: 56px;
+                font-size: 22px;
+            }
+
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 42px;
+                height: 42px;
+            }
+
+            .cart-drawer {
+                max-height: 90vh;
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .menu-category.active {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ═══════════════════════════════════════════
+           MOBILE NAV OVERLAY
+           ═══════════════════════════════════════════ */
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 61, 98, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .nav-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ════════════════════════════════════════════
+         NAVIGATION
+         ════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">🐟</div>
+                <span class="nav-logo-text">بحر الخير</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" onclick="closeNav()">الرئيسية</a></li>
+                <li><a href="#about" onclick="closeNav()">من نحن</a></li>
+                <li><a href="#menu" onclick="closeNav()">المنيو</a></li>
+                <li><a href="#deals" onclick="closeNav()">العروض</a></li>
+                <li><a href="#contact" onclick="closeNav()">تواصل معنا</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="فتح القائمة" onclick="toggleNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+
+    <!-- ════════════════════════════════════════════
+         HERO SECTION
+         ════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-image"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🌊 مرحباً بكم في عالم البحر</div>
+            <h1 class="hero-title">بحر <span>الخير</span></h1>
+            <p class="hero-subtitle">أشهى المأكولات البحرية الطازجة — من البحر لطبقك مباشرة</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">🍤 اطلب الآن</a>
+                <a href="https://wa.me/201012345678" target="_blank" class="btn btn-outline">💬 تواصل معنا</a>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6.01,68.67-17.18,104.6-24.57V0Z" class="shape-fill" opacity=".25"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" class="shape-fill" opacity=".5"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         ABOUT SECTION
+         ════════════════════════════════════════════ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-badge">✨ تعرف علينا</div>
+                <h2 class="section-title">من نحن</h2>
+            </div>
+            <p class="about-text animate-on-scroll">
+                مطعم بحر الخير هو وجهتك المثالية لأشهى المأكولات البحرية الطازجة في القاهرة.
+                نقدم لكم أجود أنواع الأسماك والمأكولات البحرية المحضّرة بأيدي أمهر الطهاة،
+                مع الحفاظ على أعلى معايير الجودة والنظافة. من البحر مباشرة إلى مطبخنا —
+                لنقدم لكم تجربة طعام لا تُنسى.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon delivery">🚚</div>
+                    <h3>توصيل سريع</h3>
+                    <p>نوصل لحد باب بيتك في أسرع وقت — طازج وساخن</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon quality">⭐</div>
+                    <h3>جودة ممتازة</h3>
+                    <p>أسماك طازجة يومياً من أجود الموردين ومكونات عالية الجودة</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon speed">🔥</div>
+                    <h3>تحضير احترافي</h3>
+                    <p>طهاة محترفون يحضّرون طلبك بحب وإتقان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         MENU SECTION
+         ════════════════════════════════════════════ -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-badge">📋 قائمتنا</div>
+                <h2 class="section-title">المنيو</h2>
+                <p class="section-desc">اختار من تشكيلتنا الواسعة من المأكولات البحرية الطازجة</p>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="menu-tabs animate-on-scroll" id="menuTabs">
+                <!-- Tabs will be generated by JS -->
+            </div>
+
+            <!-- Menu Items Container -->
+            <div id="menuContainer">
+                <!-- Categories and items will be generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         SPECIAL DEALS / TRAYS
+         ════════════════════════════════════════════ -->
+    <section class="deals" id="deals">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-badge">🎉 عروض خاصة</div>
+                <h2 class="section-title">الصواني والعروض</h2>
+                <p class="section-desc">عروض مميزة للعائلة والأصحاب — وفّر واستمتع</p>
+            </div>
+            <div class="deals-grid" id="dealsGrid">
+                <!-- Deals will be generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CONTACT SECTION
+         ════════════════════════════════════════════ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-badge">📞 تواصل</div>
+                <h2 class="section-title">تواصل معنا</h2>
+                <p class="section-desc">نحب نسمع منك — تواصل معنا في أي وقت</p>
+            </div>
+            <div class="contact-grid">
+                <a href="tel:+201012345678" class="contact-card animate-on-scroll">
+                    <div class="contact-icon phone">📞</div>
+                    <h3>اتصل بنا</h3>
+                    <p style="direction:ltr; font-family: var(--font-en);">0101 234 5678</p>
+                </a>
+                <a href="https://wa.me/201012345678" target="_blank" class="contact-card animate-on-scroll">
+                    <div class="contact-icon whatsapp">💬</div>
+                    <h3>واتساب</h3>
+                    <p>راسلنا على الواتساب</p>
+                </a>
+                <a href="https://facebook.com/bahrelkheir" target="_blank" class="contact-card animate-on-scroll">
+                    <div class="contact-icon facebook">📘</div>
+                    <h3>فيسبوك</h3>
+                    <p>تابعنا على فيسبوك</p>
+                </a>
+                <div class="contact-card animate-on-scroll">
+                    <div class="contact-icon location">📍</div>
+                    <h3>العنوان</h3>
+                    <p>شارع النيل، المعادي، القاهرة</p>
+                </div>
+            </div>
+            <div class="map-container animate-on-scroll">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55251.37!2d31.2!3d29.96!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145847e3b0e6e9c3%3A0x92d5ebc16e2d0f1d!2sMaadi%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         FOOTER
+         ════════════════════════════════════════════ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>🐟 بحر الخير</h3>
+                    <p>أشهى المأكولات البحرية الطازجة في القاهرة. من البحر لطبقك مباشرة — جودة وطعم لا يُنسى.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#menu">المنيو</a></li>
+                        <li><a href="#deals">العروض</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>ساعات العمل</h4>
+                    <ul>
+                        <li>السبت - الخميس</li>
+                        <li style="color: var(--accent-light); font-weight: 600;">11:00 ص — 1:00 ص</li>
+                        <li style="margin-top: 10px;">الجمعة</li>
+                        <li style="color: var(--accent-light); font-weight: 600;">1:00 م — 1:00 ص</li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>تابعنا</h4>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/bahrelkheir" target="_blank" class="social-icon fb" aria-label="فيسبوك">📘</a>
+                        <a href="https://instagram.com/bahrelkheir" target="_blank" class="social-icon ig" aria-label="انستجرام">📸</a>
+                        <a href="https://wa.me/201012345678" target="_blank" class="social-icon wa" aria-label="واتساب">💬</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 بحر الخير — جميع الحقوق محفوظة | Powered by <a href="https://dev-blue-tech.com" target="_blank">Dev Blue Tech</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ════════════════════════════════════════════
+         CART FAB BUTTON
+         ════════════════════════════════════════════ -->
+    <button class="cart-fab" id="cartFab" onclick="toggleCart()" aria-label="عربة التسوق">
+        🛒
+        <span class="cart-badge empty" id="cartBadge">0</span>
+    </button>
+
+    <!-- ════════════════════════════════════════════
+         CART DRAWER
+         ════════════════════════════════════════════ -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <div class="cart-drawer-title">🛒 سلة الطلبات</div>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be rendered by JS -->
+        </div>
+        <div class="cart-drawer-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span class="cart-total-amount" id="cartTotal">0 ج.م</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-whatsapp" id="btnWhatsapp" onclick="sendWhatsApp()">
+                    💬 إرسال الطلب على واتساب
+                </button>
+                <button class="btn-clear-cart" onclick="clearCart()">🗑️ مسح</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SCROLL TO TOP
+         ════════════════════════════════════════════ -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="الرجوع للأعلى">⬆</button>
+
+    <!-- ════════════════════════════════════════════
+         TOAST
+         ════════════════════════════════════════════ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ════════════════════════════════════════════
+         JAVASCRIPT
+         ════════════════════════════════════════════ -->
+    <script>
+    // ═══════════════════════════════════════════
+    // MENU DATA — Complete restaurant menu
+    // ═══════════════════════════════════════════
+    const RESTAURANT = {
+        name: 'بحر الخير',
+        nameEn: 'Bahr El Kheir',
+        phone: '201012345678',
+        whatsapp: '201012345678'
+    };
+
+    const MENU_DATA = [
+        {
+            id: 'sandwiches',
+            name: 'ساندوتشات',
+            icon: '🥪',
+            items: [
+                { id: 's1', name: 'ساندوتش سمك فيليه', price: 45, img: 'images/sandwich.png', desc: 'فيليه سمك مقلي مقرمش مع سلطة وطحينة' },
+                { id: 's2', name: 'ساندوتش جمبري', price: 65, img: 'images/shrimp.png', desc: 'جمبري مقلي مقرمش مع صلصة كوكتيل' },
+                { id: 's3', name: 'ساندوتش كاليماري', price: 55, img: 'images/calamari.png', desc: 'حلقات كاليماري مقلية مع سلطة' },
+                { id: 's4', name: 'ساندوتش سيبيا', price: 50, img: 'images/calamari.png', desc: 'سيبيا مقلية بطريقة بلدي مميزة' },
+                { id: 's5', name: 'ساندوتش فيليه مشوي', price: 55, img: 'images/grilled_fish.png', desc: 'فيليه سمك مشوي صحي مع خضار' },
+                { id: 's6', name: 'ساندوتش سمك بلطي', price: 35, img: 'images/sandwich.png', desc: 'سمك بلطي مقلي مع طحينة وليمون' }
+            ]
+        },
+        {
+            id: 'main-dishes',
+            name: 'أطباق رئيسية',
+            icon: '🍽️',
+            items: [
+                { id: 'm1', name: 'سمك بلطي مقلي', price: 80, img: 'images/grilled_fish.png', desc: 'بلطي طازج مقلي مع أرز وسلطة' },
+                { id: 'm2', name: 'سمك قاروص مشوي', price: 180, img: 'images/grilled_fish.png', desc: 'قاروص كامل مشوي على الفحم' },
+                { id: 'm3', name: 'سمك دنيس', price: 160, img: 'images/grilled_fish.png', desc: 'سمك دنيس طازج مشوي أو مقلي' },
+                { id: 'm4', name: 'سمك موسى', price: 140, img: 'images/grilled_fish.png', desc: 'فيليه سمك موسى مع صوص ليمون' },
+                { id: 'm5', name: 'جمبري مشوي', price: 160, img: 'images/shrimp.png', desc: 'جمبري جامبو مشوي بالزبدة والثوم' },
+                { id: 'm6', name: 'جمبري بانيه', price: 140, img: 'images/shrimp.png', desc: 'جمبري بانيه مقرمش مع صوص تارتار' },
+                { id: 'm7', name: 'كاليماري مقلي', price: 120, img: 'images/calamari.png', desc: 'حلقات كاليماري مقلية ذهبية مقرمشة' },
+                { id: 'm8', name: 'سيبيا بلدي', price: 110, img: 'images/calamari.png', desc: 'سيبيا مقلية بتتبيلة بلدي' }
+            ]
+        },
+        {
+            id: 'grilled',
+            name: 'مشويات',
+            icon: '🔥',
+            items: [
+                { id: 'g1', name: 'مشوي مشكل سمك', price: 200, img: 'images/grilled_fish.png', desc: 'تشكيلة من أفضل الأسماك المشوية' },
+                { id: 'g2', name: 'بوري مشوي', price: 90, img: 'images/grilled_fish.png', desc: 'سمك بوري مشوي على الفحم' },
+                { id: 'g3', name: 'مكرونة مشوية', price: 100, img: 'images/grilled_fish.png', desc: 'سمك مكرونة مشوي طازج' },
+                { id: 'g4', name: 'جمبري مشوي جامبو', price: 200, img: 'images/shrimp.png', desc: 'جمبري جامبو كبير مشوي بالأعشاب' },
+                { id: 'g5', name: 'كابوريا مشوية', price: 180, img: 'images/shrimp.png', desc: 'كابوريا كاملة مشوية بالزبدة' }
+            ]
+        },
+        {
+            id: 'fried',
+            name: 'مقليات',
+            icon: '🍟',
+            items: [
+                { id: 'f1', name: 'سمك فيليه مقلي', price: 90, img: 'images/sandwich.png', desc: 'فيليه سمك مقلي مقرمش ذهبي' },
+                { id: 'f2', name: 'جمبري مقلي', price: 130, img: 'images/shrimp.png', desc: 'جمبري مقلي مقرمش مع ليمون' },
+                { id: 'f3', name: 'كاليماري مقلي', price: 110, img: 'images/calamari.png', desc: 'حلقات كاليماري مقلية مقرمشة' },
+                { id: 'f4', name: 'سيبيا مقلية', price: 100, img: 'images/calamari.png', desc: 'سيبيا مقلية بالطريقة المصرية' },
+                { id: 'f5', name: 'بطاطس محمرة', price: 25, img: 'images/appetizers.png', desc: 'بطاطس محمرة مقرمشة' }
+            ]
+        },
+        {
+            id: 'pasta-rice',
+            name: 'ريزو و باستا',
+            icon: '🍝',
+            items: [
+                { id: 'p1', name: 'ريزو جمبري', price: 120, img: 'images/rice.png', desc: 'أرز بالجمبري والتوابل البحرية' },
+                { id: 'p2', name: 'ريزو فروتي دي ماري', price: 140, img: 'images/rice.png', desc: 'أرز بالمأكولات البحرية المشكلة' },
+                { id: 'p3', name: 'باستا جمبري بالكريمة', price: 110, img: 'images/pasta.png', desc: 'مكرونة بالجمبري وصوص الكريمة' },
+                { id: 'p4', name: 'باستا فروتي دي ماري', price: 130, img: 'images/pasta.png', desc: 'مكرونة بالمأكولات البحرية المشكلة' },
+                { id: 'p5', name: 'باستا بالسيبيا', price: 100, img: 'images/pasta.png', desc: 'مكرونة بصوص السيبيا الشهي' },
+                { id: 'p6', name: 'أرز صيادية', price: 80, img: 'images/rice.png', desc: 'أرز صيادية على الطريقة المصرية' }
+            ]
+        },
+        {
+            id: 'soup',
+            name: 'الشوربة',
+            icon: '🥣',
+            items: [
+                { id: 'sh1', name: 'شوربة جمبري', price: 60, img: 'images/soup.png', desc: 'شوربة جمبري كريمية غنية' },
+                { id: 'sh2', name: 'شوربة سي فود', price: 70, img: 'images/soup.png', desc: 'شوربة مأكولات بحرية مشكلة' },
+                { id: 'sh3', name: 'شوربة سمك', price: 45, img: 'images/soup.png', desc: 'شوربة سمك تقليدية مع خبز' },
+                { id: 'sh4', name: 'شوربة كابوريا', price: 75, img: 'images/soup.png', desc: 'شوربة كابوريا كريمية مميزة' }
+            ]
+        },
+        {
+            id: 'appetizers',
+            name: 'مقبلات',
+            icon: '🥗',
+            items: [
+                { id: 'a1', name: 'سلطة خضراء', price: 20, img: 'images/appetizers.png', desc: 'سلطة خضراء طازجة' },
+                { id: 'a2', name: 'سلطة طحينة', price: 15, img: 'images/appetizers.png', desc: 'طحينة بالليمون والثوم' },
+                { id: 'a3', name: 'سلطة بابا غنوج', price: 20, img: 'images/appetizers.png', desc: 'بابا غنوج مدخن' },
+                { id: 'a4', name: 'سلطة كول سلو', price: 15, img: 'images/appetizers.png', desc: 'كول سلو كريمي' },
+                { id: 'a5', name: 'حمص بالطحينة', price: 20, img: 'images/appetizers.png', desc: 'حمص بالطحينة وزيت زيتون' },
+                { id: 'a6', name: 'باذنجان مقلي', price: 20, img: 'images/appetizers.png', desc: 'باذنجان مقلي مقرمش' },
+                { id: 'a7', name: 'أرز أبيض', price: 15, img: 'images/rice.png', desc: 'أرز أبيض مفلفل' },
+                { id: 'a8', name: 'عيش بلدي', price: 5, img: 'images/appetizers.png', desc: 'خبز بلدي طازج' }
+            ]
+        },
+        {
+            id: 'fatta',
+            name: 'فتة',
+            icon: '🫓',
+            items: [
+                { id: 'ft1', name: 'فتة جمبري', price: 90, img: 'images/fatta.png', desc: 'فتة بالجمبري والأرز وصوص الطماطم' },
+                { id: 'ft2', name: 'فتة سي فود', price: 110, img: 'images/fatta.png', desc: 'فتة بالمأكولات البحرية المشكلة' },
+                { id: 'ft3', name: 'فتة سمك', price: 75, img: 'images/fatta.png', desc: 'فتة بالسمك الفيليه' },
+                { id: 'ft4', name: 'فتة كاليماري', price: 85, img: 'images/fatta.png', desc: 'فتة بالكاليماري والثوم المحمر' }
+            ]
+        },
+        {
+            id: 'drinks',
+            name: 'مشروبات',
+            icon: '🥤',
+            items: [
+                { id: 'd1', name: 'عصير مانجو', price: 25, img: 'images/juice.png', desc: 'عصير مانجو طبيعي طازج' },
+                { id: 'd2', name: 'عصير جوافة', price: 20, img: 'images/juice.png', desc: 'عصير جوافة بالحليب' },
+                { id: 'd3', name: 'عصير فراولة', price: 25, img: 'images/juice.png', desc: 'عصير فراولة طبيعي' },
+                { id: 'd4', name: 'عصير برتقال', price: 20, img: 'images/juice.png', desc: 'عصير برتقال طبيعي طازج' },
+                { id: 'd5', name: 'ليمون بالنعناع', price: 20, img: 'images/juice.png', desc: 'عصير ليمون بالنعناع المنعش' },
+                { id: 'd6', name: 'مياه معدنية', price: 10, img: 'images/juice.png', desc: 'مياه معدنية صغيرة' },
+                { id: 'd7', name: 'مشروب غازي', price: 15, img: 'images/juice.png', desc: 'بيبسي / كوكاكولا / سفن أب' },
+                { id: 'd8', name: 'شاي', price: 10, img: 'images/juice.png', desc: 'شاي مصري كشري أو بالحليب' }
+            ]
+        }
+    ];
+
+    const DEALS_DATA = [
+        {
+            id: 'deal1',
+            name: 'صينية بحر الخير الكبيرة',
+            desc: 'سمك بلطي مقلي + جمبري مقلي + كاليماري + سيبيا + أرز صيادية + سلطة خضراء + طحينة + عيش بلدي — تكفي 4 أشخاص',
+            price: 450,
+            img: 'images/tray.png'
+        },
+        {
+            id: 'deal2',
+            name: 'صينية سي فود مشكل',
+            desc: 'جمبري مشوي + كاليماري مقلي + سمك فيليه + أرز + سلطة + طحينة + شوربة سي فود — تكفي 3 أشخاص',
+            price: 380,
+            img: 'images/tray.png'
+        },
+        {
+            id: 'deal3',
+            name: 'صينية المشويات الملكية',
+            desc: 'سمك دنيس مشوي + جمبري جامبو مشوي + بوري مشوي + أرز + سلطة خضراء + طحينة + بابا غنوج — تكفي 4 أشخاص',
+            price: 550,
+            img: 'images/tray.png'
+        },
+        {
+            id: 'deal4',
+            name: 'وجبة العائلة الاقتصادية',
+            desc: 'سمك بلطي مقلي (4 سمكات) + أرز أبيض + سلطة خضراء + طحينة + عيش بلدي — تكفي 4 أشخاص',
+            price: 280,
+            img: 'images/tray.png'
+        }
+    ];
+
+    // ═══════════════════════════════════════════
+    // CART STATE
+    // ═══════════════════════════════════════════
+    let cart = JSON.parse(localStorage.getItem('bahrelkheir_cart') || '[]');
+
+    // ═══════════════════════════════════════════
+    // INITIALIZE
+    // ═══════════════════════════════════════════
+    document.addEventListener('DOMContentLoaded', () => {
+        renderMenuTabs();
+        renderMenuItems();
+        renderDeals();
+        updateCartUI();
+        initScrollAnimations();
+        initNavbarScroll();
+    });
+
+    // ═══════════════════════════════════════════
+    // RENDER MENU TABS
+    // ═══════════════════════════════════════════
+    function renderMenuTabs() {
+        const tabsContainer = document.getElementById('menuTabs');
+        MENU_DATA.forEach((cat, index) => {
+            const btn = document.createElement('button');
+            btn.className = `menu-tab${index === 0 ? ' active' : ''}`;
+            btn.textContent = `${cat.icon} ${cat.name}`;
+            btn.setAttribute('data-category', cat.id);
+            btn.onclick = () => switchTab(cat.id);
+            tabsContainer.appendChild(btn);
+        });
+    }
+
+    // ═══════════════════════════════════════════
+    // RENDER MENU ITEMS
+    // ═══════════════════════════════════════════
+    function renderMenuItems() {
+        const container = document.getElementById('menuContainer');
+        MENU_DATA.forEach((cat, index) => {
+            const categoryDiv = document.createElement('div');
+            categoryDiv.className = `menu-category${index === 0 ? ' active' : ''}`;
+            categoryDiv.id = `cat-${cat.id}`;
+
+            cat.items.forEach(item => {
+                categoryDiv.innerHTML += `
+                    <div class="menu-card animate-on-scroll">
+                        <div class="menu-card-img">
+                            <img src="${item.img}" alt="${item.name}" loading="lazy"
+                                 onerror="this.src='https://placehold.co/400x300/1a9fdb/white?text=${encodeURIComponent(item.name)}'">
+                            <div class="menu-card-price">${item.price} ج.م</div>
+                        </div>
+                        <div class="menu-card-body">
+                            <h3 class="menu-card-name">${item.name}</h3>
+                            <p class="menu-card-desc">${item.desc}</p>
+                            <button class="btn-add-cart" id="btn-${item.id}" onclick="addToCart('${item.id}', '${item.name}', ${item.price}, this)">
+                                🛒 أضف للطلب
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.appendChild(categoryDiv);
+        });
+    }
+
+    // ═══════════════════════════════════════════
+    // RENDER DEALS
+    // ═══════════════════════════════════════════
+    function renderDeals() {
+        const grid = document.getElementById('dealsGrid');
+        DEALS_DATA.forEach(deal => {
+            grid.innerHTML += `
+                <div class="deal-card animate-on-scroll">
+                    <div class="deal-card-img">
+                        <img src="${deal.img}" alt="${deal.name}" loading="lazy"
+                             onerror="this.src='https://placehold.co/400x300/f0a500/0a3d62?text=${encodeURIComponent(deal.name)}'">
+                    </div>
+                    <div class="deal-card-body">
+                        <h3 class="deal-card-name">${deal.name}</h3>
+                        <p class="deal-card-desc">${deal.desc}</p>
+                        <div class="deal-card-footer">
+                            <div class="deal-price">${deal.price} <small>ج.م</small></div>
+                            <button class="btn-deal" onclick="addToCart('${deal.id}', '${deal.name}', ${deal.price})">
+                                🛒 أضف للطلب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // ═══════════════════════════════════════════
+    // TAB SWITCHING
+    // ═══════════════════════════════════════════
+    function switchTab(categoryId) {
+        // Update tab styles
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.classList.toggle('active', tab.getAttribute('data-category') === categoryId);
+        });
+
+        // Show/hide categories
+        document.querySelectorAll('.menu-category').forEach(cat => {
+            cat.classList.toggle('active', cat.id === `cat-${categoryId}`);
+        });
+
+        // Re-trigger scroll animations for newly visible items
+        setTimeout(() => {
+            document.querySelectorAll(`#cat-${categoryId} .animate-on-scroll`).forEach(el => {
+                el.classList.add('visible');
+            });
+        }, 100);
+    }
+
+    // ═══════════════════════════════════════════
+    // CART FUNCTIONALITY
+    // ═══════════════════════════════════════════
+    function addToCart(id, name, price, btnElement) {
+        const existing = cart.find(item => item.id === id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ id, name, price, qty: 1 });
+        }
+        saveCart();
+        updateCartUI();
+        showToast(`✅ تم إضافة "${name}" للسلة`);
+
+        // Button animation
+        if (btnElement) {
+            btnElement.classList.add('btn-added');
+            btnElement.innerHTML = '✓ تمت الإضافة';
+            setTimeout(() => {
+                btnElement.classList.remove('btn-added');
+                btnElement.innerHTML = '🛒 أضف للطلب';
+            }, 1200);
+
+            // Ripple effect
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            ripple.style.width = ripple.style.height = '50px';
+            ripple.style.left = '50%';
+            ripple.style.top = '50%';
+            ripple.style.marginLeft = '-25px';
+            ripple.style.marginTop = '-25px';
+            btnElement.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== id);
+        saveCart();
+        updateCartUI();
+        renderCartItems();
+    }
+
+    function updateQty(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+            removeFromCart(id);
+            return;
+        }
+        saveCart();
+        updateCartUI();
+        renderCartItems();
+    }
+
+    function clearCart() {
+        if (cart.length === 0) return;
+        cart = [];
+        saveCart();
+        updateCartUI();
+        renderCartItems();
+        showToast('🗑️ تم مسح السلة');
+    }
+
+    function saveCart() {
+        localStorage.setItem('bahrelkheir_cart', JSON.stringify(cart));
+    }
+
+    function getCartTotal() {
+        return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    }
+
+    function getCartCount() {
+        return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function updateCartUI() {
+        const badge = document.getElementById('cartBadge');
+        const count = getCartCount();
+        badge.textContent = count;
+        badge.classList.toggle('empty', count === 0);
+
+        const total = document.getElementById('cartTotal');
+        total.textContent = `${getCartTotal()} ج.م`;
+
+        const footer = document.getElementById('cartFooter');
+        footer.style.display = count === 0 ? 'none' : 'block';
+
+        renderCartItems();
+    }
+
+    function renderCartItems() {
+        const container = document.getElementById('cartItems');
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="cart-empty">
+                    <div class="cart-empty-icon">🛒</div>
+                    <p>السلة فارغة</p>
+                    <p style="font-size: 0.85rem; margin-top: 8px;">أضف أصناف من المنيو لبدء الطلب</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">${item.price * item.qty} ج.م</div>
+                </div>
+                <div class="cart-item-controls">
+                    <button class="cart-qty-btn minus" onclick="updateQty('${item.id}', -1)">−</button>
+                    <span class="cart-qty">${item.qty}</span>
+                    <button class="cart-qty-btn plus" onclick="updateQty('${item.id}', 1)">+</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ═══════════════════════════════════════════
+    // CART DRAWER TOGGLE
+    // ═══════════════════════════════════════════
+    function toggleCart() {
+        const overlay = document.getElementById('cartOverlay');
+        const drawer = document.getElementById('cartDrawer');
+        const isOpen = drawer.classList.contains('open');
+
+        if (isOpen) {
+            overlay.classList.remove('open');
+            drawer.classList.remove('open');
+            document.body.style.overflow = '';
+        } else {
+            overlay.classList.add('open');
+            drawer.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    // ═══════════════════════════════════════════
+    // WHATSAPP ORDER
+    // ═══════════════════════════════════════════
+    function sendWhatsApp() {
+        if (cart.length === 0) {
+            showToast('⚠️ السلة فارغة — أضف أصناف أولاً');
+            return;
+        }
+
+        let msg = `🍤 طلب جديد من ${RESTAURANT.name}\n`;
+        msg += `───────────────\n`;
+
+        cart.forEach(item => {
+            msg += `${item.name} × ${item.qty} = ${item.price * item.qty} ج.م\n`;
+        });
+
+        msg += `───────────────\n`;
+        msg += `💰 الإجمالي: ${getCartTotal()} ج.م\n`;
+
+        const encoded = encodeURIComponent(msg);
+        window.open(`https://wa.me/${RESTAURANT.whatsapp}?text=${encoded}`, '_blank');
+    }
+
+    // ═══════════════════════════════════════════
+    // NAVIGATION
+    // ═══════════════════════════════════════════
+    function toggleNav() {
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const overlay = document.getElementById('navOverlay');
+
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+        overlay.classList.toggle('open');
+        document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function closeNav() {
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const overlay = document.getElementById('navOverlay');
+
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    // ═══════════════════════════════════════════
+    // NAVBAR SCROLL EFFECT
+    // ═══════════════════════════════════════════
+    function initNavbarScroll() {
+        const navbar = document.getElementById('navbar');
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            navbar.classList.toggle('scrolled', scrollY > 80);
+            scrollTop.classList.toggle('visible', scrollY > 400);
+        });
+    }
+
+    // ═══════════════════════════════════════════
+    // SCROLL ANIMATIONS (Intersection Observer)
+    // ═══════════════════════════════════════════
+    function initScrollAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    }
+
+    // ═══════════════════════════════════════════
+    // TOAST NOTIFICATION
+    // ═══════════════════════════════════════════
+    let toastTimeout;
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+    </script>
+
+</body>
+</html>
